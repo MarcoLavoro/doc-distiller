@@ -82,6 +82,28 @@ Indica la cartella e chiedi:
 
 Non serve per un riassunto al volo di un solo documento.
 
+## Prove
+
+**La richiesta:** riassumere pochi documenti inventati, che in un punto si contraddicono e hanno una formula senza valore.
+
+| Cosa ha fatto Claude | Senza skill | Con la skill |
+|---|---|---|
+| Ha tenuto tutti i 9 dati controllati | 3 su 3 | 3 su 3 |
+| Ha segnalato la contraddizione tra due documenti | 3 su 3 | 3 su 3 |
+| Non ha inventato il valore mancante | 3 su 3 | 3 su 3 |
+| Ha messo la fonte accanto a ogni dato | 0 su 3 | **3 su 3** (37-42 citazioni) |
+
+Con così pochi documenti Claude non ha perso niente neanche senza skill. La differenza è poter controllare: con la skill ogni dato dice da dove viene, senza c'è una sola riga di fonte per file. Il risultato è anche più lungo: 6-8 mila caratteri invece di circa 4 mila. Le raccolte grandi, dove è più facile perdere dati, non sono state provate.
+
+**Lo script di estrazione** ha letto PDF, Word ed Excel, e ha segnalato schemi, immagini, revisioni e formule senza valore.
+
+**Parte da sola?** 3 volte su 3.
+
+**Quanto consuma:** circa il 25% in più a richiesta.
+
+> [!NOTE]
+> Le prove sono piccole apposta, per non sprecare token: 3 con la skill e 3 senza per ogni caso, con Sonnet, su progetti e richieste inventati in italiano. Sono un indizio, non una dimostrazione. I voti li ha dati un giudice automatico, poi sono stati ricontrollati sulle risposte e sui file. In queste prove Claude non aveva il terminale, quindi lo script è stato provato a parte. Fatte il 29 dicembre 2026 con Claude Code 2.1.358 su Windows.
+
 ## Cosa c'è dentro
 
 | File | A cosa serve |

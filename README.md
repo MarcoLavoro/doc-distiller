@@ -85,6 +85,28 @@ Point it at the folder and ask:
 
 It's not meant for a quick summary of a single document.
 
+## Tests
+
+**The request:** condense a small set of made-up documents that contradict each other in one place and have a formula with no value.
+
+| What Claude did | Without the skill | With the skill |
+|---|---|---|
+| Kept all 9 facts that were checked | 3 out of 3 | 3 out of 3 |
+| Reported the contradiction between two documents | 3 out of 3 | 3 out of 3 |
+| Didn't make up the missing value | 3 out of 3 | 3 out of 3 |
+| Put the source next to each fact | 0 out of 3 | **3 out of 3** (37–42 citations) |
+
+On a set this small, Claude lost nothing even without the skill. The difference is being able to check: with the skill every fact says where it comes from, without it there is one source line per file. The result is also longer: 6–8 thousand characters instead of about 4 thousand. Large sets, where losing facts is more likely, were not tested.
+
+**The extraction script** read PDF, Word and Excel files, and flagged diagrams, pictures, tracked changes and formulas with no value.
+
+**Does it start by itself?** 3 times out of 3.
+
+**What it costs:** about 25% more per request.
+
+> [!NOTE]
+> These tests are small on purpose, so as not to burn tokens: 3 runs with the skill and 3 without for each case, with Sonnet, on made-up projects and requests in Italian. They are a hint, not proof. The scores came from an automatic judge and were then checked against the answers and the files. Claude had no terminal in these runs, so the script was tested separately. Run on 29 December 2026 with Claude Code 2.1.358 on Windows.
+
 ## What's inside
 
 | File | What it's for |
