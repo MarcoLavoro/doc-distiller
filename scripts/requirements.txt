@@ -1,0 +1,19 @@
+# doc-distiller scripts - Python 3.9 or newer.
+# Every library is optional and per format: install only what your sources need.
+# A missing one makes extract_text.py report "error" for that file only, with the pip hint.
+# coverage_check.py and measure_tokens.py need none of these (standard library only).
+#
+#   python -m venv .venv  &&  .venv/Scripts/pip install -r requirements.txt     (Windows)
+#   python -m venv .venv  &&  .venv/bin/pip install -r requirements.txt         (macOS, Linux)
+
+pymupdf>=1.24.3      # PDF text, figure detection, page rendering. Licence: AGPL-3.0 or commercial (Artifex).
+python-docx>=1.1     # .docx
+lxml>=4.9            # .docx footnotes, comments, text boxes (installed with python-docx)
+openpyxl>=3.1        # .xlsx / .xlsm
+Pillow>=9.0          # .bmp / .tif / .tiff -> PNG
+pandas>=1.5          # legacy .xls only
+xlrd>=2.0            # legacy .xls only
+
+# Not on pip:
+#   LibreOffice (soffice on PATH)  - legacy .doc
+#   poppler (pdftotext, pdftoppm)  - PDF fallback when pymupdf is absent: text only, no figure detection
