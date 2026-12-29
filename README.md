@@ -1,25 +1,25 @@
-<p align="center"><img src=".github/banner.svg" alt="doc-distiller: Da PDF, Word, Excel e immagini a specifiche con le fonti" width="100%"></p>
+<p align="center"><img src=".github/banner.svg" alt="doc-distiller: From PDF, Word, Excel and images to specs with their sources" width="100%"></p>
+
+<p align="right"><b>English</b> · <a href="README.it.md">Italiano</a></p>
 
 # doc-distiller
 
-**Da una cartella di documenti a pochi file di testo che un'AI legge in fretta.** PDF (anche scansionati), Word, Excel e immagini diventano specifiche divise per argomento. Ogni dato porta la fonte e la pagina.
+**From a folder of documents to a few text files an AI can read quickly.** PDFs (scanned ones too), Word, Excel and images become specs split by topic. Every fact carries its source and page.
 
-> **In English:** distills a folder of source documents into compact, indexed plain-text specs, every fact cited to its source and page, with a script that checks no source, identifier or number was dropped. The skill itself is written in English.
+## Why
 
-## Perché
-
-Far rileggere a Claude dieci PDF a ogni domanda costa molto, e un riassunto perde proprio i dettagli che servono. Qui si tolgono le **ripetizioni**, non le specifiche: campi, valori ammessi, limiti e casi particolari restano tutti.
+Making Claude re-read ten PDFs for every question is expensive, and a summary loses exactly the details you need. Here the **repetition** goes, not the specs: fields, allowed values, limits and edge cases all stay.
 
 ```mermaid
 flowchart LR
-    A[PDF, Word, Excel, immagini] --> B[Estrazione locale]
-    B --> C[File per argomento, con le fonti]
-    C --> D{Controllo di copertura}
-    D -- manca qualcosa --> C
-    D -- PASS --> E[Pronti da usare]
+    A[PDF, Word, Excel, images] --> B[Local extraction]
+    B --> C[One file per topic, with sources]
+    C --> D{Coverage check}
+    D -- something missing --> C
+    D -- PASS --> E[Ready to use]
 ```
 
-## Il risultato
+## The result
 
 ```text
 2.2 Limits
@@ -28,20 +28,20 @@ flowchart LR
     - payloads above 512 KB are rejected with error BOOKING_TOO_LARGE [1 p.1]
 ```
 
-`[1 p.1]` vuol dire «documento 1, pagina 1»: chi ha un dubbio apre quella pagina e controlla.
+`[1 p.1]` means "document 1, page 1": anyone in doubt can open that page and check.
 
 ```text
-SOURCES_CURRENT/      i documenti in vigore
-SOURCES_OBSOLETE/     le versioni superate, mai cancellate
+SOURCES_CURRENT/      the documents in force
+SOURCES_OBSOLETE/     superseded versions, never deleted
 distilled/
-├── 00_INDEX.txt              sempre letto: dice quale file aprire
-├── 01_SOURCES_CONFLICTS.txt  fonti, contraddizioni e come sono state risolte
-└── 02_API.txt, 03_…          un file per argomento
+├── 00_INDEX.txt              always read: says which file to open
+├── 01_SOURCES_CONFLICTS.txt  sources, contradictions and how they were settled
+└── 02_API.txt, 03_…          one file per topic
 ```
 
-## Il controllo
+## The check
 
-Uno script confronta il risultato con gli originali. Su un documento di prova di 3 pagine:
+A script compares the result with the originals. On a 3-page test document:
 
 ```text
 coverage_check: 1 extracted source(s), 1 registry entr(ies), 1 id(s) cited, 0 visual page(s)/figure(s), 17 token(s) checked
@@ -49,70 +49,73 @@ RESULT: PASS — nothing the check can see was dropped. It does not read meaning
 prose rules and figure descriptions are still yours to verify.
 ```
 
-Se manca una fonte, un identificativo, un percorso o un numero, il controllo fallisce e Claude corregge. Se due documenti si contraddicono e non c'è una regola chiara, **chiede a te** e registra la decisione.
+If a source, an identifier, a path or a number is missing, the check fails and Claude fixes it. If two documents contradict each other and there's no clear rule, it **asks you** and records the decision.
 
-## Installazione
+## Installation
 
-I comandi sono gli stessi su Windows (PowerShell), macOS e Linux:
+The commands are the same on Windows (PowerShell), macOS and Linux:
 
 ```bash
 git clone https://github.com/MarcoLavoro/doc-distiller "$HOME/.claude/skills/doc-distiller"
 ```
 
-Poi apri una sessione nuova di Claude Code. Per averla in un solo progetto, usa `.claude/skills/` dentro il progetto al posto di `$HOME/.claude/skills/`.
+Then open a new Claude Code session. To have it in one project only, use `.claude/skills/` inside the project instead of `$HOME/.claude/skills/`.
 
-Per aggiornarla: `git -C "$HOME/.claude/skills/doc-distiller" pull`. Il nome della cartella deve restare `doc-distiller`.
+To update it: `git -C "$HOME/.claude/skills/doc-distiller" pull`. The folder must keep the name `doc-distiller`.
 
-Poi installa solo le librerie dei formati che ti servono. Per PDF, Word ed Excel:
+> [!NOTE]
+> The skill's instructions are in English; the files it writes follow the language of your documents.
+
+Then install only the libraries for the formats you need. For PDF, Word and Excel:
 
 ```bash
 pip install pymupdf python-docx openpyxl
 ```
 
-L'elenco completo è in [`scripts/requirements.txt`](scripts/requirements.txt).
+The full list is in [`scripts/requirements.txt`](scripts/requirements.txt).
 
-## Come si usa
+## How to use it
 
-Indica la cartella e chiedi:
+Point it at the folder and ask:
 
-- «trasforma questa documentazione in specifiche leggibili»
-- «questo documento ha una versione nuova, aggiorna»
-- «aggiungi questo file alle specifiche»
-- «scrivi le istruzioni per far costruire il progetto a un'AI»
+- "distill this documentation into specs"
+- "this document has a new version, update the set"
+- "add this file to the specs"
+- "write the instructions for an AI to build the project"
 
-Non serve per un riassunto al volo di un solo documento.
+It's not meant for a quick summary of a single document.
 
-## Cosa c'è dentro
+## What's inside
 
-| File | A cosa serve |
+| File | What it's for |
 |---|---|
-| [`SKILL.md`](SKILL.md) | I principi e il percorso |
-| [`scripts/extract_text.py`](scripts/extract_text.py) | Estrae il testo e segnala pagine scansionate e figure |
-| [`scripts/coverage_check.py`](scripts/coverage_check.py) | Controlla che non manchi nulla |
-| [`scripts/measure_tokens.py`](scripts/measure_tokens.py) | Stima il peso di ogni file |
-| [`references/`](references) | Formato dei file, aggiornamenti, estrazione, file di istruzioni |
+| [`SKILL.md`](SKILL.md) | The principles and the workflow |
+| [`scripts/extract_text.py`](scripts/extract_text.py) | Extracts the text and flags scanned pages and figures |
+| [`scripts/coverage_check.py`](scripts/coverage_check.py) | Checks that nothing is missing |
+| [`scripts/measure_tokens.py`](scripts/measure_tokens.py) | Estimates the weight of each file |
+| [`references/`](references) | File format, updates, extraction, build instructions |
 
-## Requisiti e limiti
+## Requirements and limits
 
-- Python 3.9 o successivo. L'estrazione avviene sul tuo computer, senza servizi esterni. I testi e le pagine che Claude legge passano invece dal modello, come in ogni sessione.
-- `pymupdf` ha licenza AGPL-3.0 o commerciale: controlla che vada bene per il tuo caso.
-- La cartella `_extracted/` contiene i testi in chiaro: tienila fuori da git, e cancellala se i documenti sono riservati.
-- Il controllo vede identificativi e numeri, non il significato delle frasi: una rilettura resta utile.
-- Provata su Windows, non ancora su macOS e Linux.
+- Python 3.9 or later. Extraction runs on your computer, with no external services. The text and pages Claude reads do go through the model, as in any session.
+- `pymupdf` is licensed under AGPL-3.0 or commercially: check that it suits your case.
+- The `_extracted/` folder holds the plain text: keep it out of git, and delete it if the documents are confidential.
+- The check sees identifiers and numbers, not the meaning of sentences: a read-through is still worth it.
+- Tested on Windows, not yet on macOS or Linux.
 
-## Le altre skill
+## The other skills
 
-| Skill | Cosa fa |
+| Skill | What it does |
 |---|---|
-| [`cleanup-discipline`](https://github.com/MarcoLavoro/cleanup-discipline) | Pulizia di fine lavoro e controllo dei segreti nei commit |
-| [`precision`](https://github.com/MarcoLavoro/precision) | Una fonte per ogni dato, niente «funziona» senza averlo eseguito |
-| [`project-mapper`](https://github.com/MarcoLavoro/project-mapper) | Usa e aggiorna la mappa di un progetto |
-| [`project-mapper-setup`](https://github.com/MarcoLavoro/project-mapper-setup) | Crea la mappa di un progetto |
-| [`unity-project-mapper`](https://github.com/MarcoLavoro/unity-project-mapper) | Usa e aggiorna la mappa di un progetto Unity |
-| [`unity-project-mapper-setup`](https://github.com/MarcoLavoro/unity-project-mapper-setup) | Crea la mappa di un progetto Unity |
-| [`workflow-audit`](https://github.com/MarcoLavoro/workflow-audit) | Misura dove finiscono i token nelle sessioni |
-| [`workflow-principles`](https://github.com/MarcoLavoro/workflow-principles) | Dodici regole per impostare il lavoro |
+| [`cleanup-discipline`](https://github.com/MarcoLavoro/cleanup-discipline) | End-of-task cleanup and a secret check on commits |
+| [`precision`](https://github.com/MarcoLavoro/precision) | A source for every fact, no "it works" without running it |
+| [`project-mapper`](https://github.com/MarcoLavoro/project-mapper) | Uses and updates the map of a project |
+| [`project-mapper-setup`](https://github.com/MarcoLavoro/project-mapper-setup) | Creates the map of a project |
+| [`unity-project-mapper`](https://github.com/MarcoLavoro/unity-project-mapper) | Uses and updates the map of a Unity project |
+| [`unity-project-mapper-setup`](https://github.com/MarcoLavoro/unity-project-mapper-setup) | Creates the map of a Unity project |
+| [`workflow-audit`](https://github.com/MarcoLavoro/workflow-audit) | Measures where the tokens go in your sessions |
+| [`workflow-principles`](https://github.com/MarcoLavoro/workflow-principles) | Twelve rules for setting up your work |
 
-## Licenza
+## License
 
-Copyright (c) 2026 MarcoLavoro. [PolyForm Strict 1.0.0](LICENSE.md): puoi usare la skill per scopi non commerciali. Non puoi ridistribuirla, modificarla né crearne opere derivate.
+Copyright (c) 2026 MarcoLavoro. [PolyForm Strict 1.0.0](LICENSE.md): you may use the skill for noncommercial purposes. You may not redistribute it, modify it or create derivative works.

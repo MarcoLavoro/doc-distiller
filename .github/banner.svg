@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img">
-<title>doc-distiller: Da una pila di documenti a specifiche con la fonte.</title>
+<title>doc-distiller: From a pile of documents to specs with their sources.</title>
 <rect width="1280" height="340" rx="18" fill="#14171f"/>
 <rect x="800" y="40" width="432" height="260" rx="14" fill="#1c212c" stroke="#323a4a" stroke-width="2" />
-<text x="64" y="92" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#f08a6c" text-anchor="start">Skill per Claude Code</text>
+<text x="64" y="92" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#f08a6c" text-anchor="start">A skill for Claude Code</text>
 <text x="62" y="168" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="60" font-weight="700" fill="#f2f0ea" text-anchor="start">doc-distiller</text>
-<text x="64" y="222" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="400" fill="#a3abba" text-anchor="start">Da una pila di documenti</text>
-<text x="64" y="258" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="400" fill="#a3abba" text-anchor="start">a specifiche con la fonte.</text>
+<text x="64" y="222" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="400" fill="#a3abba" text-anchor="start">From a pile of documents</text>
+<text x="64" y="258" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="400" fill="#a3abba" text-anchor="start">to specs with their sources.</text>
 <path d="M830 82 h40 l18 18 v62 h-58 z" fill="none" stroke="#a3abba" stroke-width="2" />
 <path d="M870 82 v18 h18" fill="none" stroke="#a3abba" stroke-width="2" />
 <text x="859" y="138" font-family="Consolas, 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="400" fill="#a3abba" text-anchor="middle">PDF</text>
